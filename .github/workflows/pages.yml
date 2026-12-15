@@ -19,7 +19,7 @@ jobs:
       - name: Prepare site
         run: |
           mkdir _site
-          cp index.html app.js journals.js _site/
+          cp index.html app.js journals.js guide.html _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

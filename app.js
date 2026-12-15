@@ -3,7 +3,7 @@ const J=window.RAW.split('\n').map(l=>{const a=l.split('|');return [a[0],a[1],a[
 const MODEL={F:'OA miễn phí',S:'Thuê bao (miễn phí)',H:'Hybrid (chọn không OA)',P:'Proceedings',A:'OA có APC'};
 // ---------- tabs
 const tabs=[['finder','📚 Tìm tạp chí'],['flow','✅ Quy trình A→Z'],['ai','🤖 Gemini AI'],['verify','🔎 Xác minh']];
-$('#nav').innerHTML=tabs.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('');
+$('#nav').innerHTML=tabs.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('')+'<a href="guide.html" style="margin-left:auto;padding:8px 14px;font-weight:600">📖 Hướng dẫn chi tiết A→Z</a>';
 function go(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));location.hash=id}
 $('#nav').onclick=e=>e.target.dataset.t&&go(e.target.dataset.t);go((location.hash||'#finder').slice(1));
 // ---------- finder

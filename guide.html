@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hướng dẫn A→Z: công bố bài báo Scopus về cắt kim loại bằng laser</title>
+<style>
+body{margin:0;font:16px/1.65 system-ui,Segoe UI,Roboto,sans-serif;color:#1b2433;background:#f6f8fb}
+header{background:#0f1b33;color:#fff;padding:18px 24px}header h1{margin:0;font-size:21px}header a{color:#9ec1ff;font-size:14px}
+main{max-width:860px;margin:0 auto;padding:20px}
+h2{margin:30px 0 6px;font-size:19px;border-left:5px solid #0b5fff;padding-left:10px}h2 span{color:#0b5fff;font-family:monospace;font-size:24px;margin-right:6px}
+.box{background:#fff;border:1px solid #e3e8ef;border-radius:12px;padding:6px 18px;margin:0 0 10px}
+.warn{background:#fffaeb;border:1px solid #fedf89;border-radius:10px;padding:10px 14px;margin:12px 0}
+code,pre{background:#eef2f8;border-radius:6px;font-size:13.5px}code{padding:1px 5px}pre{padding:10px 12px;white-space:pre-wrap}
+li{margin:3px 0}table{border-collapse:collapse;width:100%;font-size:14.5px;background:#fff}td,th{border:1px solid #e3e8ef;padding:6px 9px;text-align:left}th{background:#f2f5fa}
+@media print{header a{display:none}}
+</style></head><body>
+<header><h1>Hướng dẫn A→Z: công bố bài báo Scopus về “Nâng cao độ chính xác khi cắt kim loại bằng chùm tia laser”</h1><a href="index.html">← Về công cụ chọn tạp chí</a></header>
+<main>
+<div class="warn"><b>Nguyên tắc:</b> chọn tạp chí <b>đúng phạm vi, được Scopus lập chỉ mục, không thu phí tác giả</b>. “Dễ đăng” nghĩa là phạm vi rộng và phản biện nhanh, không phải “đăng nhanh – thu phí”. Mọi thông tin về Scopus, quartile, phí phải được kiểm tra lại tại thời điểm nộp.</div>
+
+<h2><span>A</span>Assess – Xác định tính mới (novelty)</h2><div class="box"><ul>
+<li>Viết 1 câu: “Chưa ai làm X trên vật liệu Y với phương pháp Z, và kết quả của chúng tôi cải thiện độ chính xác từ … xuống …”.</li>
+<li>Các hướng novelty hay gặp: bù sai số hình học ở góc/biên dạng nhỏ; ảnh hưởng độ dày/vật liệu hiếm; tối ưu đa mục tiêu (kerf, HAZ, Ra, sai lệch kích thước); mô hình ANN/ML dự đoán; giám sát in-situ; so sánh fiber/CO₂ laser.</li>
+<li>Bài chỉ “thử vài thông số bằng Taguchi/RSM” thường bị từ chối ở tạp chí Q1–Q2; vẫn có thể đăng ở Q3–Q4 nếu thí nghiệm bài bản.</li></ul></div>
+
+<h2><span>B</span>Benchmark – Khảo sát tài liệu</h2><div class="box"><ul>
+<li>Scopus: <code>TITLE-ABS-KEY("laser cutting" AND (accuracy OR "dimensional deviation" OR kerf OR "heat affected zone" OR "surface roughness") AND (steel OR aluminium OR titanium OR "stainless steel"))</code></li>
+<li>Giới hạn 2019–nay, lọc Article. Lập bảng 30–60 bài: vật liệu, laser, thông số, chỉ tiêu, phương pháp, kết quả, hạn chế.</li>
+<li>Trích dẫn ≥ 30–50 tài liệu, trong đó ≥ 30% từ 5 năm gần nhất và vài bài từ chính tạp chí mục tiêu.</li></ul></div>
+
+<h2><span>C</span>Choose – Chọn 3 tạp chí mục tiêu</h2><div class="box"><ul>
+<li>Dùng tab “Tìm tạp chí” → lọc “Không mất phí tác giả”, độ phù hợp ★★★.</li>
+<li>Chiến lược 3 tầng: <b>#1 tham vọng</b> (Q1/Q2, ví dụ Optics &amp; Laser Technology, Journal of Manufacturing Processes), <b>#2 vừa sức</b> (Q2/Q3), <b>#3 an toàn</b> (Q3/Q4 hoặc tạp chí Việt Nam).</li>
+<li>Đọc 5–10 bài mới nhất của tạp chí để biết độ sâu và định dạng thường gặp.</li></ul></div>
+
+<h2><span>D</span>Data – Hoàn thiện dữ liệu thực nghiệm</h2><div class="box"><ul>
+<li>Máy: loại laser (fiber/CO₂), bước sóng, công suất tối đa, M², đường kính tiêu điểm, đầu cắt, khí phụ trợ.</li>
+<li>Vật liệu: mác, thành phần, độ dày, trạng thái bề mặt.</li>
+<li>Thông số: công suất, tốc độ, tần số/duty cycle, áp suất và loại khí, vị trí tiêu điểm, khoảng cách đầu cắt.</li>
+<li>Đáp ứng: sai lệch kích thước (CMM/kính hiển vi), độ rộng rãnh cắt, độ nhám Ra, HAZ, dross, độ vuông góc.</li>
+<li>Lặp lại ≥ 3 lần, báo trung bình ± độ lệch chuẩn, nêu độ không đảm bảo đo của thiết bị.</li></ul></div>
+
+<h2><span>E</span>Ethics – Tác giả và đạo đức</h2><div class="box"><ul>
+<li>Thống nhất thứ tự tác giả và vai trò theo CRediT trước khi viết; chỉ định tác giả liên hệ.</li>
+<li>Khai báo nguồn tài trợ (mã đề tài), xung đột lợi ích, thiết bị dùng chung, lời cảm ơn.</li></ul></div>
+
+<h2><span>F</span>Format – Theo template tạp chí</h2><div class="box"><ul>
+<li>Tải “Guide for Authors” và template Word/LaTeX của đúng tạp chí.</li>
+<li>Cấu trúc IMRaD: Introduction (gap rõ) → Materials &amp; Methods (đủ để lặp lại) → Results &amp; Discussion (giải thích cơ chế vật lý) → Conclusions (số liệu định lượng) → References.</li>
+<li>Hình ≥ 300 dpi, chữ trong hình đọc được khi thu nhỏ, đơn vị SI, thang đo thống nhất.</li></ul></div>
+
+<h2><span>G</span>Grammar – Hiệu chỉnh ngôn ngữ</h2><div class="box"><ul>
+<li>Nhờ người bản ngữ hoặc dịch vụ biên tập; câu ngắn, rõ, thì quá khứ cho phương pháp/kết quả.</li>
+<li>Nếu dùng AI hỗ trợ viết, khai báo theo chính sách của tạp chí; không để AI tạo số liệu hay trích dẫn.</li></ul></div>
+
+<h2><span>H</span>Highlights và Abstract</h2><div class="box"><ul>
+<li>Abstract ≤ 250 từ: bối cảnh → khoảng trống → phương pháp → kết quả định lượng → ý nghĩa.</li>
+<li>Highlights: 3–5 gạch đầu dòng ≤ 85 ký tự (nếu tạp chí yêu cầu). Dùng tab “Gemini AI” để soạn nháp rồi tự kiểm chứng.</li></ul></div>
+
+<h2><span>I</span>Integrity – Đạo văn và liêm chính</h2><div class="box"><ul>
+<li>Kiểm tra similarity (iThenticate/Turnitin hoặc dịch vụ của trường); mục tiêu thường &lt; 15%, mỗi nguồn &lt; 3%.</li>
+<li>Diễn đạt lại các đoạn trùng với luận án/bài trước của chính bạn và trích dẫn rõ.</li>
+<li>Không chỉnh sửa hình ảnh làm thay đổi dữ liệu; giữ dữ liệu thô.</li></ul></div>
+
+<h2><span>J</span>Journal – Xác minh tạp chí</h2><div class="box"><table>
+<tr><th>Việc kiểm tra</th><th>Ở đâu</th></tr>
+<tr><td>Còn được Scopus lập chỉ mục, chưa bị discontinued</td><td>scopus.com/sources; danh sách “discontinued” của Scopus</td></tr>
+<tr><td>Quartile, SJR, category</td><td>scimagojr.com</td></tr>
+<tr><td>Phí APC, page charge, màu hình</td><td>Trang “Guide for Authors” / “Open access”</td></tr>
+<tr><td>Chính sách preprint, bản quyền</td><td>Sherpa Romeo</td></tr>
+<tr><td>Uy tín nhà xuất bản, ban biên tập, ISSN</td><td>Think.Check.Submit.; DOAJ</td></tr>
+<tr><td>Thời gian phản biện thực tế</td><td>Trang tạp chí (“time to first decision”)</td></tr></table>
+<p><b>Tránh:</b> phản biện &lt; 1 tuần; email mời nộp không xin; không rõ ban biên tập; tên nhái tạp chí uy tín; không có trong Scopus Sources.</p></div>
+
+<h2><span>K</span>Keywords</h2><div class="box"><p>4–6 từ khóa: <code>laser cutting</code>; <code>dimensional accuracy</code>; <code>kerf width</code>; <code>heat-affected zone</code>; <code>process optimization</code>; <code>stainless steel</code>.</p></div>
+
+<h2><span>L</span>Letter – Cover letter</h2><div class="box"><pre>Dear Editor,
+We submit the manuscript “[TITLE]” for consideration in [JOURNAL].
+This study [1 câu bài toán] and shows that [kết quả định lượng chính].
+It fits the scope of [JOURNAL] because [lý do].
+The work is original, not under review elsewhere, and all authors approved the submission.
+Suggested reviewers: [tên, cơ quan, email] x3.
+Sincerely, [Corresponding author]</pre></div>
+
+<h2><span>M</span>Manuscript account – Tài khoản nộp bài</h2><div class="box"><ul>
+<li>Tạo tài khoản trên hệ thống của tạp chí (Editorial Manager, ScholarOne, OJS…).</li>
+<li>Đăng ký ORCID cho mọi tác giả và gắn vào hồ sơ; ghi thống nhất tên và đơn vị công tác để Scopus gộp hồ sơ đúng.</li></ul></div>
+
+<h2><span>N</span>Nominate – Đề xuất phản biện</h2><div class="box"><ul>
+<li>3–5 chuyên gia thật sự làm về cắt laser/gia công chính xác; khác quốc gia/đơn vị, không đồng tác giả trong 3 năm.</li>
+<li>Dùng email cơ quan, không dùng email cá nhân của người quen.</li></ul></div>
+
+<h2><span>O</span>Open access và bản quyền</h2><div class="box"><ul>
+<li>Để không mất phí: chọn con đường <b>thuê bao / hybrid nhưng không chọn OA</b>, hoặc tạp chí diamond OA.</li>
+<li>Không đồng ý “Gold OA” khi hệ thống hỏi nếu không muốn trả APC. Đọc kỹ phí page/màu hình trước khi ký.</li></ul></div>
+
+<h2><span>P</span>Preprint</h2><div class="box"><p>Kiểm tra Sherpa Romeo trước khi đăng lên arXiv/ResearchSquare. Một số tạp chí cho phép, một số cấm.</p></div>
+
+<h2><span>Q</span>Quality check cuối</h2><div class="box"><ul>
+<li>Mọi hình/bảng đều được nhắc trong văn bản và đánh số đúng.</li>
+<li>Ký hiệu, đơn vị, chữ viết tắt nhất quán; công thức đã định nghĩa biến.</li>
+<li>Tài liệu tham khảo đủ DOI, đúng định dạng, không có tài liệu bị rút bài.</li>
+<li>Câu kết luận khớp với mục tiêu và số liệu; nêu hạn chế.</li></ul></div>
+
+<h2><span>R</span>Reviewers – Phản hồi phản biện</h2><div class="box"><ul>
+<li>Trả lời từng ý theo mẫu: <i>Comment → Response → Changes (trang/dòng)</i>.</li>
+<li>Giữ thái độ biết ơn, không tranh luận cảm tính; nếu không đồng ý, đưa bằng chứng và tài liệu.</li>
+<li>Nếu cần thí nghiệm thêm, hãy làm; đừng hứa rồi bỏ qua.</li></ul></div>
+
+<h2><span>S</span>Submit – Nộp bài</h2><div class="box"><ol>
+<li>Chuẩn bị: bản thảo (blinded nếu yêu cầu), title page, cover letter, hình, bảng, supplementary, khai báo xung đột lợi ích, khai báo AI.</li>
+<li>Chọn đúng loại bài (Research Article), phạm vi/section, nhập keywords, danh sách phản biện.</li>
+<li>Kiểm tra file PDF do hệ thống tạo trước khi bấm Approve/Submit.</li>
+<li>Lưu mã bài (Manuscript ID) và email xác nhận.</li></ol></div>
+
+<h2><span>T</span>Track – Theo dõi</h2><div class="box"><ul>
+<li>Trạng thái thường gặp: Submitted → With Editor → Under Review → Decision.</li>
+<li>Quá 8–10 tuần chưa có quyết định: gửi email lịch sự hỏi biên tập viên.</li></ul></div>
+
+<h2><span>U</span>Update – Sửa bài</h2><div class="box"><ul>
+<li>Thời hạn thường 2–4 tuần (minor) hoặc 1–3 tháng (major). Xin gia hạn nếu cần.</li>
+<li>Nộp 3 file: bản sạch, bản đánh dấu thay đổi, thư phản hồi phản biện.</li></ul></div>
+
+<h2><span>V</span>Verify proofs</h2><div class="box"><p>Kiểm tra bản proof: tên, đơn vị, email, công thức, hình, bảng, tài trợ. Trả lời trong 48–72 giờ.</p></div>
+
+<h2><span>W</span>Withdraw / Redirect – Khi bị từ chối</h2><div class="box"><ul>
+<li>Đọc nhận xét, sửa các điểm hợp lý, đổi định dạng theo tạp chí #2 rồi nộp ngay (không nộp song song nhiều nơi).</li>
+<li>Nếu bị từ chối vì “out of scope”, chuyển sang tạp chí gần hơn; nhiều nhà xuất bản có chuyển bài (transfer) sang tạp chí chị em.</li></ul></div>
+
+<h2><span>X</span>eXport – Ghi nhận hồ sơ</h2><div class="box"><ul>
+<li>Cập nhật ORCID, Scopus Author ID, Google Scholar; kiểm tra bài đã được gán đúng hồ sơ.</li>
+<li>Lưu bản accepted manuscript, giấy xác nhận chấp nhận (acceptance letter) cho hồ sơ bảo vệ NCS.</li></ul></div>
+
+<h2><span>Y</span>Yield – Lan tỏa</h2><div class="box"><p>Đăng bản accepted lên repository của trường nếu được phép; chia sẻ trên ResearchGate/LinkedIn; gửi link cho các nhóm nghiên cứu liên quan để tăng trích dẫn.</p></div>
+
+<h2><span>Z</span>Zero-in – Bài tiếp theo</h2><div class="box"><p>Dựa vào nhận xét phản biện, chọn hướng kế tiếp: mô hình dự đoán bằng ML, vật liệu khác, giám sát thời gian thực, hoặc phân tích kinh tế–kỹ thuật. Lập kế hoạch 1 bài / 6 tháng.</p></div>
+
+<div class="warn"><b>Mốc thời gian gợi ý (4–9 tháng):</b> khảo sát và chọn tạp chí 2–3 tuần → viết 4–6 tuần → nội bộ/ngôn ngữ/đạo văn 1–2 tuần → phản biện lần đầu 1–3 tháng → sửa bài 2–6 tuần → chấp nhận và xuất bản 1–2 tháng.</div>
+</main></body></html>
