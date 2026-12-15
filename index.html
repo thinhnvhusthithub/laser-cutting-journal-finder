@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laser Cutting Accuracy – Journal Finder & Submission Guide</title>
+<style>
+:root{--b:#0b5fff;--bg:#f6f8fb;--c:#fff;--t:#1b2433;--m:#667085;--ok:#12805c;--w:#b54708}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--t)}
+header{background:#0f1b33;color:#fff;padding:16px 24px}header h1{margin:0;font-size:20px}header p{margin:4px 0 0;color:#b8c4dd;font-size:13px}
+nav{display:flex;gap:4px;padding:8px 24px;background:#fff;border-bottom:1px solid #e3e8ef;position:sticky;top:0;z-index:5;flex-wrap:wrap}
+nav button{border:0;background:none;padding:8px 14px;border-radius:8px;cursor:pointer;font-size:14px;color:var(--m)}nav button.on{background:#e8f0ff;color:var(--b);font-weight:600}
+main{max-width:1200px;margin:0 auto;padding:20px}section{display:none}section.on{display:block}
+.card{background:var(--c);border:1px solid #e3e8ef;border-radius:12px;padding:16px;margin-bottom:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}input,select,textarea{font:inherit;padding:8px 10px;border:1px solid #cfd6e2;border-radius:8px;background:#fff}
+textarea{width:100%;min-height:110px}input[type=search]{flex:1;min-width:220px}
+button.p{background:var(--b);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;font-weight:600}button.s{background:#fff;border:1px solid #cfd6e2;border-radius:8px;padding:7px 12px;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:14px}th,td{padding:8px 10px;border-bottom:1px solid #eef1f6;text-align:left;vertical-align:top}th{background:#f2f5fa;cursor:pointer;position:sticky;top:48px}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}.F{background:#d1fadf;color:#05603a}.S{background:#d1fadf;color:#05603a}.H{background:#fef0c7;color:#93370d}.P{background:#e0e7ff;color:#3730a3}.A{background:#fee4e2;color:#b42318}
+.step{display:flex;gap:12px;align-items:flex-start}.step .L{font:700 22px monospace;color:var(--b);min-width:32px}.step.done{opacity:.55}.step h3{margin:0 0 2px;font-size:15px}.step p{margin:2px 0;color:var(--m);font-size:13.5px}
+.note{background:#fffaeb;border:1px solid #fedf89;padding:10px 14px;border-radius:10px;font-size:13.5px;margin-bottom:12px}
+pre{white-space:pre-wrap;background:#0f1b33;color:#e6edf8;padding:14px;border-radius:10px;font-size:13.5px}
+a{color:var(--b)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+</style></head><body>
+<header><h1>🔬 Nâng cao độ chính xác cắt kim loại bằng chùm tia laser</h1>
+<p>Công cụ chọn tạp chí Scopus (không phí tác giả) + quy trình nộp bài A→Z + trợ lý Google Gemini</p></header>
+<nav id="nav"></nav>
+<main>
+<section id="finder">
+ <div class="note"><b>Lưu ý trung thực:</b> danh sách tổng hợp từ hiểu biết về các tạp chí; <b>tình trạng Scopus, quartile, phí và thời gian phản biện phải kiểm tra lại</b> bằng các nút “Kiểm tra” trước khi nộp. “Dễ đăng” = phạm vi rộng, tỷ lệ chấp nhận cao, phản biện nhanh – KHÔNG chọn tạp chí “đăng nhanh, thu phí” kém uy tín (nguy cơ bị Scopus ngừng lập chỉ mục → bài mất giá trị).</div>
+ <div class="bar">
+  <input type="search" id="q" placeholder="Tìm tên tạp chí, nhà xuất bản, quốc gia…">
+  <select id="fModel"><option value="">Mọi mô hình phí</option><option value="free">Không mất phí tác giả (S+F+H+P)</option><option value="F">F – OA miễn phí</option><option value="S">S – Thuê bao</option><option value="H">H – Hybrid</option><option value="P">P – Proceedings</option><option value="A">A – OA có APC</option></select>
+  <select id="fCat"><option value="">Mọi nhóm</option><option value="L">Laser</option><option value="M">Gia công/Chế tạo</option><option value="O">Quang học</option><option value="T">Vật liệu/Bề mặt</option><option value="D">Đo lường/AI</option><option value="G">Kỹ thuật chung</option><option value="V">Việt Nam</option></select>
+  <select id="fFit"><option value="">Mọi độ phù hợp</option><option value="3">★★★ Rất phù hợp</option><option value="2">★★ trở lên</option></select>
+  <select id="fScope"><option value="">Trong nước + Quốc tế</option><option value="vn">Chỉ Việt Nam</option><option value="intl">Chỉ quốc tế</option></select>
+  <button class="s" id="csv">⬇ CSV</button><button class="s" id="short">⭐ Shortlist (<span id="nShort">0</span>)</button>
+ </div>
+ <div id="count" style="color:var(--m);margin-bottom:6px"></div>
+ <table><thead><tr><th data-k="0">Tạp chí</th><th data-k="1">NXB</th><th data-k="2">Quốc gia</th><th data-k="3">Phí</th><th data-k="5">Phù hợp</th><th>Kiểm tra</th><th>⭐</th></tr></thead><tbody id="tb"></tbody></table>
+</section>
+
+<section id="flow">
+ <div class="note">Tick từng bước để theo dõi tiến độ (lưu trong trình duyệt). Mỗi bước có gợi ý thực hành riêng cho đề tài cắt laser kim loại.</div>
+ <div class="bar"><div id="prog" style="font-weight:600"></div><button class="s" id="reset">Đặt lại</button></div>
+ <div id="steps"></div>
+</section>
+
+<section id="ai">
+ <div class="note">Dùng <b>Google Gemini API</b> (lấy khóa miễn phí tại <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>). Khóa chỉ lưu trong trình duyệt của bạn (localStorage), gọi trực tiếp từ máy bạn tới Google. Đừng dán khóa vào mã nguồn/commit lên GitHub. Kiểm tra mọi kết quả AI – đặc biệt dữ liệu, trích dẫn.</div>
+ <div class="card"><div class="bar"><input type="password" id="key" placeholder="Gemini API key" style="flex:1">
+ <select id="model"><option>gemini-2.5-flash</option><option>gemini-2.5-pro</option><option>gemini-2.0-flash</option></select><button class="s" id="saveKey">Lưu khóa</button></div>
+ <label>Tiêu đề bài báo</label><input id="title" style="width:100%" value="Improving the dimensional accuracy of laser cutting of metal sheets">
+ <label>Abstract / tóm tắt kết quả chính (dán vào)</label><textarea id="abs" placeholder="Vật liệu, thông số (công suất, tốc độ, khí phụ trợ, vị trí tiêu điểm), chỉ tiêu (độ rộng rãnh cắt, HAZ, độ nhám, sai lệch kích thước), phương pháp (Taguchi/RSM/ANN…), kết quả định lượng."></textarea>
+ <div class="bar" style="margin-top:8px">
+  <select id="task"><option value="rank">Xếp hạng 10 tạp chí phù hợp nhất từ danh sách</option><option value="cover">Viết cover letter</option><option value="abstract">Viết lại abstract (≤250 từ) + keywords + highlights</option><option value="gap">Phân tích research gap & novelty</option><option value="reviewer">Gợi ý phản hồi phản biện (dán nhận xét vào ô abstract)</option><option value="lit">Prompt tìm tài liệu (Scopus/Google Scholar/Lens)</option><option value="check">Checklist kiểm tra bản thảo trước khi nộp</option></select>
+  <button class="p" id="run">Chạy Gemini</button></div></div>
+ <pre id="out">Kết quả sẽ hiển thị ở đây.</pre>
+</section>
+
+<section id="verify">
+ <div class="card"><h3>Công cụ xác minh tạp chí (làm trước khi nộp)</h3><div class="grid">
+ <a href="https://www.scopus.com/sources" target="_blank" rel="noopener">Scopus Sources – xác nhận đang được lập chỉ mục</a>
+ <a href="https://www.scimagojr.com/journalsearch.php" target="_blank" rel="noopener">SCImago – quartile Q1–Q4, SJR</a>
+ <a href="https://www.elsevier.com/products/scopus/content" target="_blank" rel="noopener">Scopus content – danh sách tạp chí bị ngừng (discontinued)</a>
+ <a href="https://thinkchecksubmit.org" target="_blank" rel="noopener">Think. Check. Submit.</a>
+ <a href="https://doaj.org" target="_blank" rel="noopener">DOAJ – kiểm tra OA & phí APC</a>
+ <a href="https://www.scopus.com/search/form.uri?display=basic" target="_blank" rel="noopener">Scopus – tìm tài liệu</a>
+ <a href="https://scholar.google.com" target="_blank" rel="noopener">Google Scholar</a><a href="https://www.lens.org" target="_blank" rel="noopener">Lens.org</a>
+ <a href="https://www.lasercuttingaccuracy.invalid" onclick="return false" style="display:none"></a>
+ <a href="https://orcid.org/register" target="_blank" rel="noopener">ORCID</a><a href="https://www.crossref.org/" target="_blank" rel="noopener">Crossref (kiểm tra DOI)</a>
+ <a href="https://www.sherpa.ac.uk/romeo/" target="_blank" rel="noopener">Sherpa Romeo – chính sách preprint/bản quyền</a></div>
+ <p><b>Dấu hiệu nên tránh:</b> hứa phản biện &lt;1 tuần; email mời nộp bài không xin; không có ban biên tập/ISSN rõ; phí ẩn; tên giống tạp chí uy tín; không có trong Scopus Sources.</p></div>
+</section>
+</main>
+<script src="journals.js"></script><script src="app.js"></script></body></html>
