@@ -26,7 +26,7 @@ a{color:var(--b)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax
 <section id="finder">
  <div class="note"><b>Lưu ý trung thực:</b> danh sách tổng hợp từ hiểu biết về các tạp chí; <b>tình trạng Scopus, quartile, phí và thời gian phản biện phải kiểm tra lại</b> bằng các nút “Kiểm tra” trước khi nộp. “Dễ đăng” = phạm vi rộng, tỷ lệ chấp nhận cao, phản biện nhanh – KHÔNG chọn tạp chí “đăng nhanh, thu phí” kém uy tín (nguy cơ bị Scopus ngừng lập chỉ mục → bài mất giá trị).</div>
  <div class="bar">
-  <input type="search" id="q" placeholder="Tìm tên tạp chí, nhà xuất bản, quốc gia…">
+  <input type="search" id="q" name="journal-search" autocomplete="off" placeholder="Tìm tên tạp chí, nhà xuất bản, quốc gia…">
   <select id="fModel"><option value="">Mọi mô hình phí</option><option value="free">Không mất phí tác giả (S+F+H+P)</option><option value="F">F – OA miễn phí</option><option value="S">S – Thuê bao</option><option value="H">H – Hybrid</option><option value="P">P – Proceedings</option><option value="A">A – OA có APC</option></select>
   <select id="fCat"><option value="">Mọi nhóm</option><option value="L">Laser</option><option value="M">Gia công/Chế tạo</option><option value="O">Quang học</option><option value="T">Vật liệu/Bề mặt</option><option value="D">Đo lường/AI</option><option value="G">Kỹ thuật chung</option><option value="V">Việt Nam</option></select>
   <select id="fFit"><option value="">Mọi độ phù hợp</option><option value="3">★★★ Rất phù hợp</option><option value="2">★★ trở lên</option></select>
@@ -45,7 +45,7 @@ a{color:var(--b)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax
 
 <section id="ai">
  <div class="note">Dùng <b>Google Gemini API</b> (lấy khóa miễn phí tại <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>). Khóa chỉ lưu trong trình duyệt của bạn (localStorage), gọi trực tiếp từ máy bạn tới Google. Đừng dán khóa vào mã nguồn/commit lên GitHub. Kiểm tra mọi kết quả AI – đặc biệt dữ liệu, trích dẫn.</div>
- <div class="card"><div class="bar"><input type="password" id="key" placeholder="Gemini API key" style="flex:1">
+ <div class="card"><div class="bar"><input type="text" id="key" name="gemini-key" autocomplete="off" spellcheck="false" placeholder="Gemini API key" style="flex:1;-webkit-text-security:disc">
  <select id="model"><option>gemini-2.5-flash</option><option>gemini-2.5-pro</option><option>gemini-2.0-flash</option></select><button class="s" id="saveKey">Lưu khóa</button></div>
  <label>Tiêu đề bài báo</label><input id="title" style="width:100%" value="Improving the dimensional accuracy of laser cutting of metal sheets">
  <label>Abstract / tóm tắt kết quả chính (dán vào)</label><textarea id="abs" placeholder="Vật liệu, thông số (công suất, tốc độ, khí phụ trợ, vị trí tiêu điểm), chỉ tiêu (độ rộng rãnh cắt, HAZ, độ nhám, sai lệch kích thước), phương pháp (Taguchi/RSM/ANN…), kết quả định lượng."></textarea>

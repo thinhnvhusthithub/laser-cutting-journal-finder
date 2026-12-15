@@ -23,7 +23,7 @@ $('#short').onclick=()=>{$('#q').value='';$('#fModel').value='';$('#fCat').value
  const r=all.filter(j=>short.has(j[0]));$('#count').textContent=`Shortlist: ${r.length}`;$('#tb').innerHTML=r.map(j=>`<tr><td><b>${esc(j[0])}</b></td><td>${esc(j[1])}</td><td>${esc(j[2])}</td><td>${MODEL[j[3]]}</td><td>${'★'.repeat(j[5])}</td><td></td><td></td></tr>`).join('')};
 $('#csv').onclick=()=>{const t='Journal,Publisher,Country,Fee model,Group,Fit\n'+rows().map(j=>j.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n');
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='journals.csv';a.click()};
-render();
+document.querySelector("#q").value="";render();
 // ---------- A-Z flow
 const S=[
 ['A','Assess – xác định novelty','Nêu rõ khoảng trống: ví dụ sai số kích thước ở góc/biên dạng nhỏ, bù nhiệt, tối ưu đa mục tiêu, giám sát in-situ. Bài chỉ lặp lại Taguchi/RSM thường bị từ chối – cần kết quả/ý tưởng mới.'],
